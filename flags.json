@@ -2656,7 +2656,8 @@
   "ab_det_sb_lo": {
     "requires_restart": false,
     "family": "misc",
-    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed."
+    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed.",
+    "removed": true
   },
   "action_companion_center_align_description": {
     "requires_restart": false,
@@ -3666,12 +3667,14 @@
   "music_web_is_canary": {
     "description": "Server-side experiment/config flag with no observable client behavior in this build: it does not appear anywhere in the indexed client scripts and is not present in the page config (its runtime value is undefined). No client code path reads it, so no UI, player, or navigation behavior can be attributed to it; any effect would be applied entirely by the server (e.g., which build or experiment treatment is served).",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "music_web_is_canary_control": {
     "description": "Server-side experiment/config flag with no observable client behavior: it is not read anywhere in the indexed YouTube Music client scripts or the raw page config. Nothing in the client code consumes this value (the client derives its canary state separately, from the CLIENT_CANARY_STATE page config value and the client-version suffix, not from this flag), so no UI, playback, or request behavior can be attributed to it in this build.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "web_enable_tracing": {
     "description": "Server-side experiment/config flag with no observable client behavior in the indexed client code; it appears only as enabled server configuration with no gated client implementation found.",
@@ -3701,8 +3704,7 @@
   "ab_fk_sk_cl": {
     "description": "Server-side experiment/config flag with no observable client behavior in the downloaded web client; it is present only in ytcfg EXPERIMENT_FLAGS/serialized flags (true) with no corresponding client-side gating logic found.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "music_web_enable_action_bar_view_model_in_player_overlay": {
     "description": "ytcfg experiment flag, enabled in this build. It targets rendering of the player overlay's button row (player page / mini-player action area) through the shared action bar view model instead of legacy individual button renderers. No client code in this build reads the flag: the client renders the action bar view model group (yt-video-action-bar-view-model with its segmented like/dislike button child) whenever the server includes that data in the response, so the flag's effect can only be expressed in the server-provided player overlay payload. Treat it as a server-side experiment/config flag with no client-side gate and no independently observable client behavior.",
@@ -3773,7 +3775,8 @@
   "music_web_enable_station_ccv": {
     "description": "Server-side experiment/config flag delivered via ytcfg. It is only present in the client configuration payload and has no observable client-side implementation in the indexed sources, so it does not directly control any UI or playback behavior in the web client code; its effect (if any) is applied server-side.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "wiz_experiment_ytd_page_introduction_renderer": {
     "description": "Server-side experiment/config flag delivered via ytcfg. It is only present in the client configuration payload and has no observable client-side implementation in the indexed sources, so it does not directly control any UI or rendering behavior in the web client code; its effect (if any) is applied server-side.",
@@ -3808,8 +3811,7 @@
   "wiz_experiment_ytd_redeem_code_feature": {
     "description": "Server-provided experiment/config flag from the YouTube-desktop (ytd) 'wiz_experiment_ytd_*' experiment group, configured alongside other ytd renderer experiments (comments entry-point header renderer, page introduction renderer) and a redeem-code feature toggle. It appears only in the page's server-supplied experiment flag configuration; no shipped Music web bundle reads it, so it has no observable client-side behavior in this client and should be treated as a server-side experiment/config flag for a code-redemption feature with no client implementation in the evidence.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "web_renderer_stamper_skip_element_pool_for_cow": {
     "description": "Controls whether the Polymer renderer stamper skips the shared element pool for components that are CoW (client-side Wiz) web-component wrappers. When enabled, such custom elements are not returned to the reusable element pool when they are removed from a stamped list/container, so they are recreated fresh instead of being recycled and re-stamped; when disabled, they are pooled and reused like other custom elements. This affects DOM stamping/component reuse behavior (and thus recycled-element reuse counters) rather than any user-facing label or layout.",
@@ -3857,7 +3859,8 @@
   "web_omit_opener_on_new_window_navigation": {
     "description": "Experiment/config flag present in the client's ytcfg experiment payload. Its name indicates it governs whether navigating to a new window/tab omits the opener reference (so the destination cannot access window.opener), but no client-side implementation referencing this flag appears in the indexed sources; it is therefore a server-side experiment/config toggle with no confirmed observable client behavior.",
     "requires_restart": false,
-    "family": "navigation/routing"
+    "family": "navigation/routing",
+    "removed": true
   },
   "music_web_enable_info_panel_details_popup_fix": {
     "description": "Switches which element mapping is used to render the player's info-panel details popup. The info-panel details view model (infoPanelDetailsViewModel, the overlay surfaced from the player info panel that shows details about the current item) is by default treated as a shared renderer served under the generic yt prefix; with this flag enabled the popup resolver returns the ytmusic prefix for that view model instead, so the popup is rendered with the YouTube Music-specific element rather than the shared/generic one. Disabling it restores the default shared mapping, which is the behavior the fix was meant to correct.",
@@ -3883,5 +3886,15 @@
     "description": "Fixes recursive/repeated icon re-rendering for lazy-loaded animated (Lottie) icons. When an animated icon's animation data is not yet available, the client first draws the static fallback icon and then re-renders the icon once the lazy-loaded Lottie animation data is fetched. With this flag enabled, that follow-up re-render is skipped whenever the Lottie animationData and the cached animation resource path are still missing, so the icon stays on its static rendering instead of looping through repeated re-renders/re-fetches (which could recurse indefinitely). With the flag disabled, the icon is re-rendered unconditionally after the fetch attempt, allowing the recursion. The check runs at icon render time from ytcfg, so no page reload is required.",
     "requires_restart": false,
     "family": "icons/typography/style"
+  },
+  "enable_h5_ustreamer_driven_smearing_web": {
+    "description": "Web-client variant of the ustreamer-driven ad-break smearing experiment. When on, the player accepts server (ustreamer) supplied live cue points that carry a smearing offset in milliseconds and defers processing/firing of the matching ad-break prefetch and cue triggers by that offset instead of relying on the client-computed schedule; a negative offset is rejected with an error log. This web-platform flag is the counterpart of enable_h5_ustreamer_driven_smearing, which is read on non-web playback platforms, so the same mechanism is gated per platform. There is no user-visible UI; the effect is on live ad break timing.",
+    "requires_restart": false,
+    "family": "player/playback"
+  },
+  "web_sheet_view_model_keyboard_navigation": {
+    "description": "Changes keyboard handling of sheet list view models (the yt-list-view-model host used inside popup/sheet surfaces). When on, Tab is no longer intercepted to move focus to the next/previous item inside the list, so normal browser focus order can take focus out of the sheet, and Escape no longer blurs the currently focused list item so the surrounding sheet/dialog can handle the key. Arrow Up/Down still move focus between items in both states. Net effect: keyboard users can tab out of a sheet's item list instead of being trapped in it.",
+    "requires_restart": false,
+    "family": "a11y"
   }
 }

@@ -2,6 +2,26 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-11-28 19:46:13 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `enable_h5_ustreamer_driven_smearing_web` — Web-client variant of the ustreamer-driven ad-break smearing experiment. When on, the player accepts server (ustreamer) supplied live cue points that carry a smearing offset in milliseconds and defers processing/firing of the matching ad-break prefetch and cue triggers by that offset instead of relying on the client-computed schedule; a negative offset is rejected with an error log. This web-platform flag is the counterpart of enable_h5_ustreamer_driven_smearing, which is read on non-web playback platforms, so the same mechanism is gated per platform. There is no user-visible UI; the effect is on live ad break timing. _(requires restart: no; family: player/playback)_
+- `web_sheet_view_model_keyboard_navigation` — Changes keyboard handling of sheet list view models (the yt-list-view-model host used inside popup/sheet surfaces). When on, Tab is no longer intercepted to move focus to the next/previous item inside the list, so normal browser focus order can take focus out of the sheet, and Escape no longer blurs the currently focused list item so the surrounding sheet/dialog can handle the key. Arrow Up/Down still move focus between items in both states. Net effect: keyboard users can tab out of a sheet's item list instead of being trapped in it. _(requires restart: no; family: a11y)_
+
+**Removed:**
+- `ab_det_sb_lo`
+- `music_web_enable_station_ccv`
+- `music_web_is_canary`
+- `music_web_is_canary_control`
+- `web_omit_opener_on_new_window_navigation`
+
+**Reappeared:**
+- `ab_fk_sk_cl`
+- `wiz_experiment_ytd_redeem_code_feature`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-11-28 07:09:56 UTC
 
 ### EXPERIMENT_FLAGS
