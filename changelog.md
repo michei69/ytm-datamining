@@ -2,6 +2,18 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-11-29 20:13:36 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `ab_det_apb_b`
+- `wiz_experiment_ytd_report_history_section_renderer`
+
+**Reappeared:**
+- `wiz_experiment_ytd_list_item_view_model`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-11-29 06:42:20 UTC
 
 ### EXPERIMENT_FLAGS
