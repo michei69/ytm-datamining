@@ -2,6 +2,21 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-11-29 06:42:20 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `wiz_experiment_ytd_list_item_view_model`
+- `wiz_experiment_ytd_playlist_thumbnail_feature`
+
+**Reappeared:**
+- `music_web_enable_action_bar_view_model_in_player_overlay`
+- `music_web_enable_like_count_in_player_overlay`
+- `music_web_enable_station_ccv`
+- `mweb_fix_cinematic_fullscreen_leak`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-11-28 19:46:13 UTC
 
 ### EXPERIMENT_FLAGS
