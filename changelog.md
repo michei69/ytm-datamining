@@ -2,6 +2,23 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-11-30 07:24:55 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `web_use_panel_form_data_provider` — Chooses how the form-data payload attached to engagement-panel requests (the panel request's panelId/formData fields) is sourced. When enabled, the client resolves the registered panel form-data providers and asks each one to derive form data from the panel's engagement-panel extras, using the first non-empty result as the request's formData. When disabled, it falls back to the legacy behavior of reading a formId from the panel extras' form-panel extras and using the pre-built form-data container for that id, and only when no formData was already set. In other words, this rolls out a provider-registry mechanism for building panel request form data in place of the older fixed formId lookup. _(requires restart: no; family: misc)_
+
+**Removed:**
+- `ab_fk_sk_cl`
+
+**Reappeared:**
+- `ab_det_sb_lo`
+- `music_web_is_canary`
+- `music_web_is_canary_control`
+- `wiz_experiment_ytd_report_history_section_renderer`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-11-29 20:13:36 UTC
 
 ### EXPERIMENT_FLAGS
