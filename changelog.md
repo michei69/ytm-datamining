@@ -2,6 +2,32 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-01 01:34:16 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261124.13.00` → `1.20261128.03.00`
+- PLAYER_CLIENT_VERSION: `1.20261122.05.00` → `1.20261122.05.00-canary_control_1.20261129.05.00`
+
+**Summary:** This build is almost entirely a re-minification of the YouTube Music Polymer bundle (new short symbol names, reordered modules, shifted generated error-code strings) with no change to player base.js even though its build label moved to a canary_control build. The substantive deltas are two graduated YTM experiments (client toasts now always use the YTM notification-text toast element; mobile-web landscape auto-fullscreen no longer behind a flag) plus an internal shared-badge enum renumbering and a generalized element-ref helper.
+
+**What changed:**
+- **Toast notifications now always use the YTM white toast element (experiment graduated):** The client toast service previously chose its host element at runtime from the experiment flag music_web_enable_white_client_toasts: ytmusic-notification-text-renderer when enabled, otherwise the generic tp-yt-paper-toast. The flag and the fallback path are gone, so all transient messages (queue added, play next, download, error messages, etc.) are rendered with the YTM notification-text renderer, positioned above the player bar via --ytmusic-player-bar-height. The restoreFocusOnClose behavior that was only applied in the flag branch is now applied unconditionally. User-visible: toast styling/animation changes for users who previously got the tp-yt-paper-toast variant.
+- **Mobile-web landscape auto-fullscreen no longer gated by an experiment flag:** The player UI service dropped the music_web_enable_mweb_landscape_fullscreen flag and the isMwebLandscapeFullscreenEnabled member. The orientation-change (landscape) listener is now attached for every mobile-web client, the player page open path auto-enters fullscreen whenever the device is mobile web and in landscape, and exitFullscreen returns to the player-bar state under the same mobile-web-and-landscape condition. Previously all three checks additionally required the experiment to be enabled, so mobile-web users outside the experiment now get automatic fullscreen on rotation to landscape.
+- **Shared badge type enum extended, shifting YTM badge style classes (internal):** The shared badge component's type-to-class mapping was renumbered: a new badge type value is now inserted at 12, so Live moves 12->13, the Status badge types move 13-17->14-18 and the thumbnail badge types move 18-20->19-21, with the new value falling through to the default style. This is an internal/shared-component change (it accompanies the shared YouTube badge component's enum extension), not a deliberate YTM UI redesign.
+- **Element-ref helper generalized to constructor + predicate validation (internal):** The template element-ref factory now accepts an explicit constructor and a predicate instead of hardcoding globalThis.HTMLElement internally, and a Node-based ref variant was added alongside the HTML-element ref. This is an internal framework refactor that only affects how refs validate the values bound to them; no user-facing behavior is implied.
+- **XHR errors now share a named XhrError base class (internal):** The XMLHttpRequest helper's error types were restructured so that the HTTP-status and timeout errors derive from a common error class that is explicitly named "XhrError" (previously only the concrete XhrHttpError/XhrTimeoutError names existed). This only affects error naming/serialization in logging; no user-visible or request-shape change is implied.
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `music_web_enable_action_bar_view_model_in_player_overlay`
+- `music_web_enable_like_count_in_player_overlay`
+
+**Reappeared:**
+- `ab_det_apb_b`
+- `wiz_experiment_ytd_preview_comment_feature`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-11-30 07:24:55 UTC
 
 ### EXPERIMENT_FLAGS
