@@ -3870,8 +3870,7 @@
   "wiz_experiment_ytd_playlist_thumbnail_feature": {
     "description": "Server-side WIZ experiment/config flag only. It is present in the page's ytcfg experiment-flags block (true in this build), but nothing in the YouTube Music client bundles gates on it, so no client-visible change such as different playlist thumbnail artwork or lockup treatment can be observed from this build; the playlist-thumbnail behavior it nominally covers is decided on the server for the experiment's treatment group.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "music_web_enable_action_toast_timeout": {
     "description": "Controls whether action toasts (notification toasts that carry an action button, such as confirmation/undo snackbars) auto-dismiss on a timer. When enabled, an opened toast uses a 5-second display duration, and if the toast data includes an action button it also shows a close/dismiss button (aria-label \"DISMISS\") and closes itself when the action button is clicked; the toast is closed with the normal timed close path. When disabled, a toast with an action button gets a zero duration, so it does not time out on its own and stays until the user acts on it or dismisses it, and closing is requested in the no-timeout mode. The check is read from ytcfg at the moment a toast is opened or closed, so no page reload is required.",
@@ -3897,5 +3896,15 @@
     "description": "Chooses how the form-data payload attached to engagement-panel requests (the panel request's panelId/formData fields) is sourced. When enabled, the client resolves the registered panel form-data providers and asks each one to derive form data from the panel's engagement-panel extras, using the first non-empty result as the request's formData. When disabled, it falls back to the legacy behavior of reading a formId from the panel extras' form-panel extras and using the pre-built form-data container for that id, and only when no formData was already set. In other words, this rolls out a provider-registry mechanism for building panel request form data in place of the older fixed formId lookup.",
     "requires_restart": false,
     "family": "misc"
+  },
+  "enable_mini_app_web_ads_player": {
+    "description": "Server-delivered experiment toggle that would enable ad playback in the mini app web player (the compact embedded mini-app player surface, whose player context is WEB_PLAYER_CONTEXT_CONFIG_ID_KEVLAR_MINI_APP_AD). The runtime value shipped to this client is true. In the indexed client bundle this exact flag string is never read at runtime: the mini app ad player behavior that does exist client-side (a LAYOUT_TYPE_MINI_APP_PLAYER_OVERLAY ad overlay and the ad-aware seek/progress bar when the web player context ID is WEB_PLAYER_CONTEXT_CONFIG_ID_KEVLAR_MINI_APP_AD) is gated by the sibling flag enable_mini_app_web_ads, not by this one. Therefore no additional observable UI behavior can be attributed to enable_mini_app_web_ads_player from this evidence beyond enabling the mini app web ads player surface server/config side.",
+    "requires_restart": true,
+    "family": "player/playback"
+  },
+  "html5_await_track_decoration_in_load_track": {
+    "description": "HTML5 player configuration knob shipped inside the player's html5_* experiment parameter string (the same block that carries quality caps, byterate caps and other playback tunables). When enabled, the player's track-loading step waits for the track to finish being decorated (augmented with its additional per-track data) before the load is actually started, rather than loading/starting the track immediately on request; when disabled the load proceeds with the undecorated track. This is an internal player timing/ordering mechanism affecting when media loading begins, not a Music UI surface, and the flag string is not referenced anywhere else in the indexed client bundle.",
+    "requires_restart": true,
+    "family": "player/playback"
   }
 }

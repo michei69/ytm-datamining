@@ -2,6 +2,30 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-02 10:31:04 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261128.03.00` → `1.20261128.03.00` _(unchanged)_
+- PLAYER_CLIENT_VERSION: `1.20261122.05.00-canary_control_1.20261129.05.00` → `1.20261130.11.00-canary_experiment_1.20261129.05.00`
+
+**Summary:** No user-visible behavior change was found: playback, ad and interstitial components, progress-bar plus DAI/skippable-ad handling, and the more-videos suggestions strip behave exactly as before. The only real deltas are the embedded player build label and internal telemetry plumbing; the Music app UI bundle is unchanged.
+
+**What changed:**
+- **Change 1:** The player bundle was regenerated wholesale and its internal identifier naming differs throughout, yet the behaviors it implements are unchanged: the same ad UI elements and element names (ad avatar, ad details line, ad button, skip button, timed pie countdown, image background with blur and gradient, and the buttoned centered interstitial layout), the same progress-bar and DAI/skippable-ad duration logic, and the same suggestions-strip labels for More videos, More shorts, Show previous suggested videos and Show more suggested videos. Sampled regions on both sides of the diff are functionally identical, so this is described as an internal rebuild rather than a feature change.
+- **Player build label updated to the 20261130_11 RC build:** The build identifier embedded in the player, which is parsed to derive the player build date attached to CSI and telemetry labels, changed from the 20261122_05 RC build to the 20261130_11 RC build. Only the reported build label is affected, not playback or UI behavior.
+- **Internal refactor of latency (CSI) baseline timing emission:** Baseline timing for a client action is now emitted through a dedicated step in the latency and CSI usage-stat tracker, carrying the client action nonce and deduplicated on a baseline_ key, instead of being emitted inline when the start tick is recorded. The tick, info and span events keep their existing names and payload fields, so this is internal telemetry plumbing rather than a change in reported metrics.
+- **Music app UI bundle and player experiment gating unchanged:** Only the player bundle produced changes; the Music Polymer UI bundle is untouched, so there are no Music app navigation, playlist, or client request changes. The experiment flags that gate player features are identical in both builds, including the one enabling the clickable instream player endcap container, the lead-in unified UI flag that switches the ad progress bar to the full duration, and the ad CPN macro expansion fix flag.
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `enable_mini_app_web_ads_player` — Server-delivered experiment toggle that would enable ad playback in the mini app web player (the compact embedded mini-app player surface, whose player context is WEB_PLAYER_CONTEXT_CONFIG_ID_KEVLAR_MINI_APP_AD). The runtime value shipped to this client is true. In the indexed client bundle this exact flag string is never read at runtime: the mini app ad player behavior that does exist client-side (a LAYOUT_TYPE_MINI_APP_PLAYER_OVERLAY ad overlay and the ad-aware seek/progress bar when the web player context ID is WEB_PLAYER_CONTEXT_CONFIG_ID_KEVLAR_MINI_APP_AD) is gated by the sibling flag enable_mini_app_web_ads, not by this one. Therefore no additional observable UI behavior can be attributed to enable_mini_app_web_ads_player from this evidence beyond enabling the mini app web ads player surface server/config side. _(requires restart: yes; family: player/playback)_
+- `html5_await_track_decoration_in_load_track` — HTML5 player configuration knob shipped inside the player's html5_* experiment parameter string (the same block that carries quality caps, byterate caps and other playback tunables). When enabled, the player's track-loading step waits for the track to finish being decorated (augmented with its additional per-track data) before the load is actually started, rather than loading/starting the track immediately on request; when disabled the load proceeds with the undecorated track. This is an internal player timing/ordering mechanism affecting when media loading begins, not a Music UI surface, and the flag string is not referenced anywhere else in the indexed client bundle. _(requires restart: yes; family: player/playback)_
+
+**Reappeared:**
+- `wiz_experiment_ytd_playlist_thumbnail_feature`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-01 01:34:16 UTC
 
 ### Client version
