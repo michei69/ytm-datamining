@@ -2,6 +2,28 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-04 13:16:36 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261128.03.00` → `1.20261130.07.00`
+- PLAYER_CLIENT_VERSION: `1.20261130.11.00-canary_experiment_1.20261129.05.00` → `1.20261202.11.00-canary_experiment_1.20261201.11.00`
+
+**Summary:** This build changes no observable client behavior: playback, queue handling, navigation, downloads, UI text, keyboard shortcuts and logging paths all match the previous build, with only the reported player release label moving to the 20261202 build. The remaining differences are internal build churn (renumbered internals) rather than functional edits.
+
+**What changed:**
+- **Player release label updated to the 20261202 build:** The client now reports a newer player release label (the 20261202 release, up from the 20261130 one). That label is what the player publishes in its playback statistics and in the feedback/debug product data, and what it parses to derive the build date, so the release information shown in player stats and debug/feedback output changes. Telemetry and debug only; playback itself is unaffected.
+- **No functional change detected in playback, queue, navigation, UI or logging paths:** Apart from the release label, the two builds behave identically: identical feature-flag checks (exponential volume control, station playback restrictions, server queues, library page scroll persistence, info panel details popup fix, queue refresh during podcast playback), identical saved queue/playlist persistence keys, identical keyboard shortcuts, identical retry handling when a media capability change occurs, identical player-bar and player-page wiring, and identical user-facing message keys and icon name mappings. Every such construct appears on both the removed and added sides, so this release is an internal rebuild with no attributable change to playback, navigation, queueing, downloads, UI text or logging.
+- **Player and queue persistence behavior unchanged:** Saved navigation state and queue behavior are unchanged: the same dismissed-queue timestamp key is written, read back and cleared around queue restoration, and the same stored player volume, quality, performance-cap and settings keys are used, with unchanged defaults (volume 100, audio quality setting 2). This confirms the release does not alter how playback state or restoration preferences are persisted.
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `ab_det_sb_lo`
+
+**Reappeared:**
+- `web_dedup_ads_lifecycle_scheduled_events`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-02 10:31:04 UTC
 
 ### Client version
