@@ -2,6 +2,17 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-05 20:09:54 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `bg_ei_hr` — Chooses how the client names/keys the injected anti-abuse (botguard) helper script and the global object that script registers, which the client looks up under a name of the form `havuokmhhs-<suffix>` (also used in the web proof-of-origin token flow). When enabled, the suffix is the page's ytcfg EVENT_ID, so the key is unique per page load and tied to that load's event id. When disabled, the client falls back to a static `havuokmhhs-0` key (if the companion static-key flag bg_st_hr is on) or to a key derived from the page's performance timeOrigin. No user-visible UI change; it is anti-abuse/attestation plumbing plus its associated metrics counters. _(requires restart: no; family: misc)_
+
+**Removed:**
+- `music_web_is_canary_control`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-05 06:58:52 UTC
 
 ### Client version

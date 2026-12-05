@@ -3672,7 +3672,8 @@
   "music_web_is_canary_control": {
     "description": "Server-side experiment/config flag with no observable client behavior: it is not read anywhere in the indexed YouTube Music client scripts or the raw page config. Nothing in the client code consumes this value (the client derives its canary state separately, from the CLIENT_CANARY_STATE page config value and the client-version suffix, not from this flag), so no UI, playback, or request behavior can be attributed to it in this build.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "web_enable_tracing": {
     "description": "Server-side experiment/config flag with no observable client behavior in the indexed client code; it appears only as enabled server configuration with no gated client implementation found.",
@@ -3912,5 +3913,10 @@
     "description": "Enables native drag-and-drop reordering of the items in the player queue on desktop web. When enabled (and the client is not the mobile web build), the queue list (ytmusic-player-queue-item entries, including playlist-panel video wrappers inside the queue contents) is driven by the browser's native drag-drop reorder controller, using each item's title and short byline text as the drag image label; on drop, the queue order is updated and the selected queue item index is adjusted so the currently playing item stays selected. When disabled (or on mobile web), the queue falls back to the non-native reordering implementation, so users cannot drag queue rows to reorder them natively.",
     "requires_restart": true,
     "family": "queue/playlist/radio"
+  },
+  "bg_ei_hr": {
+    "description": "Chooses how the client names/keys the injected anti-abuse (botguard) helper script and the global object that script registers, which the client looks up under a name of the form `havuokmhhs-<suffix>` (also used in the web proof-of-origin token flow). When enabled, the suffix is the page's ytcfg EVENT_ID, so the key is unique per page load and tied to that load's event id. When disabled, the client falls back to a static `havuokmhhs-0` key (if the companion static-key flag bg_st_hr is on) or to a key derived from the page's performance timeOrigin. No user-visible UI change; it is anti-abuse/attestation plumbing plus its associated metrics counters.",
+    "requires_restart": false,
+    "family": "misc"
   }
 }
