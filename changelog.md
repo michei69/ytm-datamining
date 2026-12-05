@@ -2,6 +2,29 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-05 06:58:52 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261130.07.00` → `1.20261130.07.00` _(unchanged)_
+- PLAYER_CLIENT_VERSION: `1.20261202.11.00-canary_experiment_1.20261201.11.00` → `1.20261201.11.00`
+
+**Summary:** The player bundle is swapped from the canary-experiment build to the plain RC build of the previous day. The only behavioral difference is that the player stops sending the start time of the next upcoming midroll ad break in its playback statistics requests (and the ad module no longer watches midroll breaks); the rest of the change is internal renaming and reordering of private identifiers and lookup strings.
+
+**What changed:**
+- **Playback stats no longer carry the start time of the next midroll break:** In the previous (canary) build the playback-stats request builder walked the upcoming ad breaks and attached the start time of the next midroll break (stats field 60) when the html5_sabr_report_next_midroll_start / html5_sabr_wake_on_midroll_break_removed experiment flags were on. In the new build that computation is deleted: neither flag is referenced anywhere, the ad module no longer installs the break listener that fed the value, and nothing assigns the value that field 60 serializes, so the field is omitted from the outgoing request.
+- **Ad module no longer registers the midroll-break listener:** The ad module used to create a break-progress listener and attach it to the playback loader (removing it on dispose) whenever the midroll-reporting experiment was enabled. In the new build the ad module goes straight from creating its loader helper to the ad UI/underlay setup, so it no longer observes midroll breaks at all.
+- **Build identity switched from the canary build to the RC build:** Internal only: the player version string carried in the bundle, which is also parsed to derive a build date for logging, now identifies the 20261201 RC build instead of the 20261202 canary build. No user-visible behavior follows from this by itself.
+- **Internal identifier and lookup-string reshuffle (no behavior change):** Internal refactor only: the private naming scheme and the packed lookup table of internal key/URL strings were renumbered and reordered across the whole file. Element class names (e.g. the ytp-* ad layout containers), experiment flag names, request/response field numbers, and user-facing strings are identical between the two builds, so nothing observable changes.
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `music_web_enable_player_queue_native_reordering` — Enables native drag-and-drop reordering of the items in the player queue on desktop web. When enabled (and the client is not the mobile web build), the queue list (ytmusic-player-queue-item entries, including playlist-panel video wrappers inside the queue contents) is driven by the browser's native drag-drop reorder controller, using each item's title and short byline text as the drag image label; on drop, the queue order is updated and the selected queue item index is adjusted so the currently playing item stays selected. When disabled (or on mobile web), the queue falls back to the non-native reordering implementation, so users cannot drag queue rows to reorder them natively. _(requires restart: yes; family: queue/playlist/radio)_
+
+**Removed:**
+- `web_send_vss3_isolated_payload`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-04 13:16:36 UTC
 
 ### Client version

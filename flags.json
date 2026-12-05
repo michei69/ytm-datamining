@@ -2406,7 +2406,8 @@
   "web_send_vss3_isolated_payload": {
     "description": "Logging/network plumbing only, no UI effect — sends VSS3 video-stats payloads as isolated log payloads instead of batching them.",
     "requires_restart": false,
-    "family": "telemetry/logging"
+    "family": "telemetry/logging",
+    "removed": true
   },
   "web_share_dialog_touch_scroll": {
     "description": "Enables touch scrolling in the share dialog's list of share targets.",
@@ -3906,5 +3907,10 @@
     "description": "HTML5 player configuration knob shipped inside the player's html5_* experiment parameter string (the same block that carries quality caps, byterate caps and other playback tunables). When enabled, the player's track-loading step waits for the track to finish being decorated (augmented with its additional per-track data) before the load is actually started, rather than loading/starting the track immediately on request; when disabled the load proceeds with the undecorated track. This is an internal player timing/ordering mechanism affecting when media loading begins, not a Music UI surface, and the flag string is not referenced anywhere else in the indexed client bundle.",
     "requires_restart": true,
     "family": "player/playback"
+  },
+  "music_web_enable_player_queue_native_reordering": {
+    "description": "Enables native drag-and-drop reordering of the items in the player queue on desktop web. When enabled (and the client is not the mobile web build), the queue list (ytmusic-player-queue-item entries, including playlist-panel video wrappers inside the queue contents) is driven by the browser's native drag-drop reorder controller, using each item's title and short byline text as the drag image label; on drop, the queue order is updated and the selected queue item index is adjusted so the currently playing item stays selected. When disabled (or on mobile web), the queue falls back to the non-native reordering implementation, so users cannot drag queue rows to reorder them natively.",
+    "requires_restart": true,
+    "family": "queue/playlist/radio"
   }
 }
