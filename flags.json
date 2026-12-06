@@ -2657,8 +2657,7 @@
   "ab_det_sb_lo": {
     "requires_restart": false,
     "family": "misc",
-    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed.",
-    "removed": true
+    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed."
   },
   "action_companion_center_align_description": {
     "requires_restart": false,
@@ -3732,7 +3731,8 @@
   "web_dedup_ads_lifecycle_scheduled_events": {
     "description": "Server-side experiment/config flag with no observable client behavior in the available sources; it appears only as a boolean in server-provided configuration with no client-side implementation. By name it suggests deduplication of scheduled ads-lifecycle events.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "ab_det_el_h_v2": {
     "description": "Server-side experiment/config flag delivered through ytcfg EXPERIMENT_FLAGS (also mirrored in serializedExperimentFlags as ab_det_el_h_v2=true). No client-side implementation referencing this key exists in the indexed client source, so it produces no observable UI or playback behavior on its own; it is purely an experiment assignment/config value reported to the backend with client requests.",
@@ -3918,5 +3918,10 @@
     "description": "Chooses how the client names/keys the injected anti-abuse (botguard) helper script and the global object that script registers, which the client looks up under a name of the form `havuokmhhs-<suffix>` (also used in the web proof-of-origin token flow). When enabled, the suffix is the page's ytcfg EVENT_ID, so the key is unique per page load and tied to that load's event id. When disabled, the client falls back to a static `havuokmhhs-0` key (if the companion static-key flag bg_st_hr is on) or to a key derived from the page's performance timeOrigin. No user-visible UI change; it is anti-abuse/attestation plumbing plus its associated metrics counters.",
     "requires_restart": false,
     "family": "misc"
+  },
+  "music_web_enable_playlist_shelf_native_reordering": {
+    "description": "Controls how the track list of a reorderable playlist shelf is reordered by drag and drop. When true (and the client is not mobile web), the list is wired to a native reordering controller that uses the responsive list item renderer rows as drag handles, builds a drag preview from each row's title and subtitle, identifies the dragged row by its playlistSetVideoId, and on drop moves the item in the shelf's contents and sends a playlist reorder request to the server (using the dragged item's playlistSetVideoId and the playlistSetVideoId of the item that follows the drop position). When false, or on mobile web, the list falls back to the legacy drag-drop container implementation instead of the native reordering path. Dragging is only offered when the shelf contents are marked as reorderable and dragging has not been disabled.",
+    "requires_restart": false,
+    "family": "queue/playlist/radio"
   }
 }

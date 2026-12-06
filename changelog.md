@@ -2,6 +2,20 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-06 06:49:39 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `music_web_enable_playlist_shelf_native_reordering` — Controls how the track list of a reorderable playlist shelf is reordered by drag and drop. When true (and the client is not mobile web), the list is wired to a native reordering controller that uses the responsive list item renderer rows as drag handles, builds a drag preview from each row's title and subtitle, identifies the dragged row by its playlistSetVideoId, and on drop moves the item in the shelf's contents and sends a playlist reorder request to the server (using the dragged item's playlistSetVideoId and the playlistSetVideoId of the item that follows the drop position). When false, or on mobile web, the list falls back to the legacy drag-drop container implementation instead of the native reordering path. Dragging is only offered when the shelf contents are marked as reorderable and dragging has not been disabled. _(requires restart: no; family: queue/playlist/radio)_
+
+**Removed:**
+- `web_dedup_ads_lifecycle_scheduled_events`
+
+**Reappeared:**
+- `ab_det_sb_lo`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-05 20:09:54 UTC
 
 ### EXPERIMENT_FLAGS
