@@ -2,6 +2,16 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-06 20:10:30 UTC
+
+### EXPERIMENT_FLAGS
+**Reappeared:**
+- `ab_fk_sk_cl`
+- `music_web_is_canary_control`
+- `web_dedup_ads_lifecycle_scheduled_events`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-06 06:49:39 UTC
 
 ### EXPERIMENT_FLAGS
