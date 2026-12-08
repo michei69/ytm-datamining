@@ -2657,7 +2657,8 @@
   "ab_det_sb_lo": {
     "requires_restart": false,
     "family": "misc",
-    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed."
+    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed.",
+    "removed": true
   },
   "action_companion_center_align_description": {
     "requires_restart": false,
@@ -3920,5 +3921,15 @@
     "description": "Controls how the track list of a reorderable playlist shelf is reordered by drag and drop. When true (and the client is not mobile web), the list is wired to a native reordering controller that uses the responsive list item renderer rows as drag handles, builds a drag preview from each row's title and subtitle, identifies the dragged row by its playlistSetVideoId, and on drop moves the item in the shelf's contents and sends a playlist reorder request to the server (using the dragged item's playlistSetVideoId and the playlistSetVideoId of the item that follows the drop position). When false, or on mobile web, the list falls back to the legacy drag-drop container implementation instead of the native reordering path. Dragging is only offered when the shelf contents are marked as reorderable and dragging has not been disabled.",
     "requires_restart": false,
     "family": "queue/playlist/radio"
+  },
+  "wiz_experiment_renderers_flag_report_history_ytd_report_history_table_row_renderer": {
+    "description": "Boolean wiz experiment/config flag carried in the client's ytcfg EXPERIMENT_FLAGS map (enabled in this build). It belongs to the server-side \"renderers flag\" rollout scheme for the Report history page: it allows the backend to emit the report-history table row renderer (one row of the report/submission history list, e.g. reported item, type, status and timestamp) as that renderer in the page response instead of legacy row markup. The flag string occurs only in the server-supplied experiment flag list; the shipped client bundle contains no reference to it and no report-history table row element, so there is no client-side branch keyed on this value and no independently observable UI change on the client. Its effect is entirely in what the server sends.",
+    "requires_restart": false,
+    "family": "experiments/config infra"
+  },
+  "wiz_experiment_ytd_network_status_banner": {
+    "description": "Boolean wiz experiment flag delivered in ytcfg EXPERIMENT_FLAGS (enabled in this build). By its name it is the rollout control for the network status banner renderer served in the yt page response (the bar that reports loss of connectivity and the subsequent return online). The string appears only in the server-provided experiment flag map; no client code reads it and the client bundle contains no flag-gated network status banner path, so this is a server-side experiment/config flag whose effect (whether the backend includes the banner renderer in the response) has no separately observable client behavior.",
+    "requires_restart": false,
+    "family": "experiments/config infra"
   }
 }

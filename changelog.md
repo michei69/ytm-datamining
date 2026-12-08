@@ -2,6 +2,32 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-08 01:40:01 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261130.07.00` → `1.20261206.14.00`
+- PLAYER_CLIENT_VERSION: `1.20261201.11.00` → `1.20261202.11.00`
+
+**Summary:** The one behavioral addition is drag-and-drop saving: rows on the Home page can now be dragged onto sidebar guide entries, with hover, active and accepted highlighting on drop targets, gated behind a new home drag-and-drop experiment. The rest of the client appears functionally unchanged in this build aside from build-label and internal-naming updates.
+
+**What changed:**
+- **Home items can be dragged onto sidebar guide entries (new drag-and-drop save flow):** On the Home page, list rows of type two-row, responsive-list and multi-row list item are now draggable with drag type ytmusic-save-item, and the sidebar guide section now accepts those drops on its guide entry items. Dropping runs the command supplied by the destination entry's dropTargetData, and the behavior only activates on the FEmusic_home browse page. None of this drag-source or drop-target wiring exists in the previous build, so it is new behavior; the underlying drag session framework already existed.
+- **New experiment gate: music_web_enable_home_drag_and_drop:** The new Home drag-source path is behind an additional experiment identifier, music_web_enable_home_drag_and_drop, layered on top of the pre-existing music_web_enable_drag_and_drop flag. The identifier appears only in the new client build.
+- **Drop-target highlight styling via new ytmusic-drop-* classes:** Drop feedback is exposed through new CSS class names on the dragged-over list: destination items get ytmusic-drop-hover while hovered, the container toggles ytmusic-drop-active, and each candidate item toggles ytmusic-drop-accepted depending on whether it can accept the dragged save-item payload. These class names are absent from the previous build.
+- **Drag source passes dragSourceData into the drag-start command; per-item draggability guard added:** A drag is now started by resolving the item's onDragStart command with a form.dragSourceData payload, and the session reads dropBehaviors and containerUniqueIdentifier back out of that form data. The drag source also gained an isItemDraggable predicate that aborts the drag for non-draggable items before any data-transfer work. This is drag/drop plumbing rather than a directly visible UI change, but it is the mechanism the new Home-to-guide flow relies on.
+- **Internal: player version label and module registration table updated:** Internal only: the embedded player version string was bumped from youtube.player.web_20261201_11_RC00 to youtube.player.web_20261202_11_RC00, and the module registration table was renumbered/reordered. No user-visible behavior follows from these labels.
+- **Internal: whole-script renaming regeneration between builds:** Internal only: identifier naming throughout both scripts was regenerated between builds, including the internal filler-string table used by the player script, so most of the change volume is mechanical renaming rather than behavior. No user-visible effect is claimed for this part of the change.
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `wiz_experiment_renderers_flag_report_history_ytd_report_history_table_row_renderer` — Boolean wiz experiment/config flag carried in the client's ytcfg EXPERIMENT_FLAGS map (enabled in this build). It belongs to the server-side "renderers flag" rollout scheme for the Report history page: it allows the backend to emit the report-history table row renderer (one row of the report/submission history list, e.g. reported item, type, status and timestamp) as that renderer in the page response instead of legacy row markup. The flag string occurs only in the server-supplied experiment flag list; the shipped client bundle contains no reference to it and no report-history table row element, so there is no client-side branch keyed on this value and no independently observable UI change on the client. Its effect is entirely in what the server sends. _(requires restart: no; family: experiments/config infra)_
+- `wiz_experiment_ytd_network_status_banner` — Boolean wiz experiment flag delivered in ytcfg EXPERIMENT_FLAGS (enabled in this build). By its name it is the rollout control for the network status banner renderer served in the yt page response (the bar that reports loss of connectivity and the subsequent return online). The string appears only in the server-provided experiment flag map; no client code reads it and the client bundle contains no flag-gated network status banner path, so this is a server-side experiment/config flag whose effect (whether the backend includes the banner renderer in the response) has no separately observable client behavior. _(requires restart: no; family: experiments/config infra)_
+
+**Removed:**
+- `ab_det_sb_lo`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-06 20:10:30 UTC
 
 ### EXPERIMENT_FLAGS
