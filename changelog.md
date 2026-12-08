@@ -2,6 +2,28 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-08 23:22:17 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261206.14.00` → `1.20261206.14.00` _(unchanged)_
+- PLAYER_CLIENT_VERSION: `1.20261202.11.00` → `1.20261206.05.00`
+
+**Summary:** This player-only bump (1.20261202.11.00 → 1.20261206.05.00) is dominated by a full re-minification: most of base.js differs only through internal identifier renumbering, and no new experiment-flag identifiers or user-facing strings were introduced. The substantive changes are a new string-table/XOR indirection layer for internal calls, removal of the `enableDelhiHbp` player-context flag (house-brand player styles now force the modern "Delhi" UI directly), and a new "report to server" marker on player error objects used by a newly shared error-warning path; the Polymer bundle is unchanged.
+
+**What changed:**
+- **Player build label bumped (internal):** The embedded player build identifier moved to the 2026-12-06 05 release candidate. No behavior is implied by this alone.
+- **Experiment gating unchanged despite internal renumbering:** No observable behavior change: outside the items below, the two builds differ only by internal identifier renumbering, including the internal accessor used to read experiment flags. The experiment/feature flag identifiers themselves are unchanged (for example `html5_ads_csi_qoes`), so experiment gating and feature rollouts behave identically between the two builds.
+- **New string-table indirection layer for internal calls (internal):** The build replaces its plain name-lookup string table with a table of common library member names that are addressed through computed XOR-derived indices, and adds generated forwarding stubs that invoke other routines indirectly with numeric keys. This is an anti-analysis/code-generation change only: it does not alter playback, UI, network or telemetry behavior, but it accounts for most of the added lines in this diff.
+- **`enableDelhiHbp` context flag removed; house-brand player styles now force the modern player UI:** Previously the house-brand/embedded `playerStyle` values (blogger, gmail, docs, play, etc.) only received the modern "Delhi" web player UI (modern styling, modern icons, horizontal/LHS volume controls, varispeed panel) when the player context config set `enableDelhiHbp` or the corresponding experiment was on. In this build that flag and its experiment gate are gone: the player-style membership check alone now enables `delhi_modern_web_player`, `delhi_modern_web_player_icons`, `delhi_modern_web_player_horizontal_volume_controls`, `delhi_modern_web_player_lhs_volume_controls` and the varispeed panel. This affects embedded/house-brand player contexts; the plain `music.youtube.com`/watch player (no `playerStyle`) is unaffected.
+- **Error reporting marker added; cancellations excluded from failure reporting:** Player error objects now carry an explicit "report to server" marker: the base player error type sets it to true, while the cancellation error subtype sets it to false (the same marker appears unmangled in the Polymer bundle as `reportErrorToServer`). A shared error-warning path, newly included here, skips errors marked not-reportable, so cancelled operations are no longer treated or reported as failures while other player errors are explicitly flagged as reportable. The gates `web_nm_skip_reported_failure_warnings_ks` and `web_nm_error_passthrough_ks` control whether the warning is emitted or passed through.
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `ab_fk_sk_cl`
+- `web_dedup_ads_lifecycle_scheduled_events`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-08 01:40:01 UTC
 
 ### Client version
