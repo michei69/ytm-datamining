@@ -351,7 +351,8 @@
   "enable_multi_image_post_creation": {
     "requires_restart": false,
     "family": "misc",
-    "description": "Allows attaching multiple images when creating a community post."
+    "description": "Allows attaching multiple images when creating a community post.",
+    "removed": true
   },
   "enable_multi_modal_inputs_on_web": {
     "description": "Sends multi-modal search contexts with search requests (multi-modal search inputs).",
@@ -2536,7 +2537,8 @@
   "wil_icon_network_first": {
     "description": "Uses a network-first strategy for icon loading, trying the network before the cache.",
     "requires_restart": false,
-    "family": "icons/typography/style"
+    "family": "icons/typography/style",
+    "removed": true
   },
   "wil_icon_render_when_idle": {
     "description": "Defers icon rendering until the browser is idle.",
@@ -3672,7 +3674,8 @@
   "music_web_is_canary_control": {
     "description": "Server-side experiment/config flag with no observable client behavior: it is not read anywhere in the indexed YouTube Music client scripts or the raw page config. Nothing in the client code consumes this value (the client derives its canary state separately, from the CLIENT_CANARY_STATE page config value and the client-version suffix, not from this flag), so no UI, playback, or request behavior can be attributed to it in this build.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "web_enable_tracing": {
     "description": "Server-side experiment/config flag with no observable client behavior in the indexed client code; it appears only as enabled server configuration with no gated client implementation found.",
@@ -3856,8 +3859,7 @@
   "web_omit_opener_on_new_window_navigation": {
     "description": "Experiment/config flag present in the client's ytcfg experiment payload. Its name indicates it governs whether navigating to a new window/tab omits the opener reference (so the destination cannot access window.opener), but no client-side implementation referencing this flag appears in the indexed sources; it is therefore a server-side experiment/config toggle with no confirmed observable client behavior.",
     "requires_restart": false,
-    "family": "navigation/routing",
-    "removed": true
+    "family": "navigation/routing"
   },
   "music_web_enable_info_panel_details_popup_fix": {
     "description": "Switches which element mapping is used to render the player's info-panel details popup. The info-panel details view model (infoPanelDetailsViewModel, the overlay surfaced from the player info panel that shows details about the current item) is by default treated as a shared renderer served under the generic yt prefix; with this flag enabled the popup resolver returns the ytmusic prefix for that view model instead, so the popup is rendered with the YouTube Music-specific element rather than the shared/generic one. Disabling it restores the default shared mapping, which is the behavior the fix was meant to correct.",

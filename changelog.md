@@ -2,6 +2,19 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-09 10:40:01 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `enable_multi_image_post_creation`
+- `music_web_is_canary_control`
+- `wil_icon_network_first`
+
+**Reappeared:**
+- `web_omit_opener_on_new_window_navigation`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-08 23:22:17 UTC
 
 ### Client version
