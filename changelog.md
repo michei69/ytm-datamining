@@ -2,6 +2,35 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-10 02:42:56 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261206.14.00` → `1.20261208.11.00`
+- PLAYER_CLIENT_VERSION: `1.20261206.05.00` → `1.20261207.09.00`
+
+**Summary:** Both bundles were rebuilt without new user-facing screens, labels, element names, request fields or feature flags, so playback, navigation and network behavior appear functionally unchanged. The observable deltas are version metadata: the player reports build 20261207_09_RC00 instead of 20261206_05_RC00, the bundle starts with two additional build-time toggles enabled, and the stream-URL handling path was refreshed with new embedded constants while performing the same googlevideo/redirector URL rewriting.
+
+**What changed:**
+- **Player build label advanced (internal build metadata):** The player now reports the 2026-12-07 09:00 release candidate instead of the 2026-12-06 05:00 one. This identifier is used for version reporting only, so it does not by itself alter playback.
+- **Two additional build-time toggles enabled:** The set of build-time toggles that the music bundle activates at startup changed: the previously set high bit (0x8000000) is now accompanied by two extra low bits (0x8000180). This is build/experiment configuration, meaning two toggles that were off in the previous build are now on for the same toggle positions and can switch feature paths on without any other visible change.
+- **Stream-URL handling refreshed, same observable behavior:** The player's stream-URL handling was rebuilt around a new set of embedded per-build constants, while the behavior itself is unchanged: the googlevideo redirector fallback, the cmo=pf / cmo=td URL rewrites, a1.googlevideo.com host matching, fvip handling and the same "Untrusted URL" rejection all still occur. Stream fetching should look identical to users and servers; this is an internal anti-tamper refresh of the same URL logic.
+- **No user-visible UI, navigation or API change detected:** Public element names (ytmusic-app, ytmusic-player, ytmusic-inline-badge-renderer, ytmusic-notification-text-renderer), internal registration ids (UX8U5e, MpJwZc, n73qwf, UUJqVe), all user-facing labels and all request/response field names are identical between the two builds. I found no new screens, renderers, user-facing strings, feature-flag identifiers or request fields, so no change in UI, navigation, playback or network traffic is supported by this build; the remaining differences are internal bookkeeping only.
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `music_web_enable_info_panel_details_header` — Controls the layout of the info panel details dialog (the details/about popup shown in the side info panel, rendered by the ytmusic-info-panel-details-view-model element). When enabled, the dialog renders a dedicated header row containing the title as an h2 heading (hidden when no title content is supplied) plus a close icon button with a DISMISS label, followed by the body text and the row of call-to-action buttons; the enclosing dialog element is also given an aria-label taken from the title so screen readers announce it. When disabled, the older layout is used instead: a dialog/main content region with the title as a focusable (tabindex) text block labelled via aria-labelledby, with no separate header or close button. _(requires restart: no; family: popup/dialog/menus)_
+
+**Removed:**
+- `web_enable_lifecycle_monitoring`
+
+**Reappeared:**
+- `ab_fk_sk_cl`
+- `music_web_enable_action_bar_view_model_in_player_overlay`
+- `music_web_enable_like_count_in_player_overlay`
+- `music_web_is_canary_control`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-09 10:40:01 UTC
 
 ### EXPERIMENT_FLAGS
