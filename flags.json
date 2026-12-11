@@ -2660,8 +2660,7 @@
   "ab_det_sb_lo": {
     "requires_restart": false,
     "family": "misc",
-    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed.",
-    "removed": true
+    "description": "Server-side experiment/config flag ab_det_sb_lo with only server-side configuration evidence; no occurrence was found in indexed client sources so no observable client behavior can be confirmed."
   },
   "action_companion_center_align_description": {
     "requires_restart": false,
@@ -3937,5 +3936,20 @@
     "description": "Controls the layout of the info panel details dialog (the details/about popup shown in the side info panel, rendered by the ytmusic-info-panel-details-view-model element). When enabled, the dialog renders a dedicated header row containing the title as an h2 heading (hidden when no title content is supplied) plus a close icon button with a DISMISS label, followed by the body text and the row of call-to-action buttons; the enclosing dialog element is also given an aria-label taken from the title so screen readers announce it. When disabled, the older layout is used instead: a dialog/main content region with the title as a focusable (tabindex) text block labelled via aria-labelledby, with no separate header or close button.",
     "requires_restart": false,
     "family": "popup/dialog/menus"
+  },
+  "music_web_enable_toggle_menu_and_efl_state_fix": {
+    "description": "Fixes state handling for toggling menu items (the toggle service item renderer used for e.g. save-to-library / save-episode items in the overflow menu). With the flag on, tapping a toggle item flips its checked state optimistically and reverts it to the previous state when the underlying command request fails, instead of leaving the menu showing an incorrect state. It also runs the endpoint through the command dispatcher when it carries no explicit command list, dispatches the toast/feedback actions returned on success, and syncs the item's toggled state with the library save state kept in the client store (subscribing to the item's save endpoint so external library changes flip the toggle). In playlist-edit handling it maps resulting added-item updates to the entity's saved state for both added episodes and added videos.",
+    "requires_restart": false,
+    "family": "popup/dialog/menus"
+  },
+  "web_media_allowlisted_package_names": {
+    "description": "Array-valued entry in the web client's server-provided logging/tracing configuration (it sits alongside the command-handler command banlist, op-signal-type banlist and enabled tracing spans). It lists package names allowlisted for web media logging/telemetry signals; an empty array means nothing is allowlisted. The value is empty in this session and no shipped client bundle reads the key, so this is a server-side configuration flag with no observable client or UI behavior.",
+    "requires_restart": false,
+    "family": "telemetry/logging"
+  },
+  "wiz_experiment_ytd_endorsement_header_renderer": {
+    "description": "Server-provided experiment boolean that opts the session into the Wiz (server-driven UI) variant of the ytd endorsement header renderer, i.e. whether the endorsement header is delivered/rendered by the server-driven rendering pipeline. It appears only in the page's ytcfg configuration in this build and no client bundle reads the key, so it is a server-side experiment/config flag whose effect is not observable in client code.",
+    "requires_restart": false,
+    "family": "experiments/config infra"
   }
 }

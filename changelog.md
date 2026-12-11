@@ -2,6 +2,31 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-11 05:37:14 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261208.11.00` → `1.20261208.11.00` _(unchanged)_
+- PLAYER_CLIENT_VERSION: `1.20261207.09.00` → `1.20261208.11.00`
+
+**Summary:** This update contains no observable change in playback, ads, UI, navigation or network requests: the only externally visible difference is that the client reports the newer player build version (2026-12-08 build 11 instead of 2026-12-07 build 09). Everything else is internal rebuilding of the same code.
+
+**What changed:**
+- **Reported player build/version bumped to youtube.player.web_20261208_11_RC00:** The build string the client reports (and from which it derives its release date) now identifies the 2026-12-08 build 11 player instead of the 2026-12-07 build 09 one. Only the version text changed; the surrounding parsing logic is untouched. This affects version/date reporting only, not playback.
+- **Internal constant/lookup table regenerated with the same functional entries:** The build's internal table of URL fragments, retry/fallback keys and placeholder values was regenerated with a new ordering and new decoy values, and the build label moved within it. The values that drive real requests are the same set (videoplayback/manifest/init-playback paths, googlevideo hosts, signatureCipher, cmo=pf / cmo=td, playerfallback, fallback_count, fvip, Untrusted URL), so request behavior is unchanged. Internal only.
+- **Internal identifier renames across the player (no behavior change):** Internal helper functions, classes and properties across the player (array/object utilities, URL and network-status handling, ad module) were renamed to different short names and now sit under different names. Call sites and behavior are unchanged, so this is an internal refactor with no effect on playback, ads, navigation or telemetry.
+- **Code re-wrapped at different points (formatting-only line changes):** A few hunks gain or lose lines purely because long code lines are broken at different points in this build; the statements themselves, including the ad interstitial/lockup components, their ytp-* class names and error text, are identical. Formatting only, no user-visible effect.
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `music_web_enable_toggle_menu_and_efl_state_fix` — Fixes state handling for toggling menu items (the toggle service item renderer used for e.g. save-to-library / save-episode items in the overflow menu). With the flag on, tapping a toggle item flips its checked state optimistically and reverts it to the previous state when the underlying command request fails, instead of leaving the menu showing an incorrect state. It also runs the endpoint through the command dispatcher when it carries no explicit command list, dispatches the toast/feedback actions returned on success, and syncs the item's toggled state with the library save state kept in the client store (subscribing to the item's save endpoint so external library changes flip the toggle). In playlist-edit handling it maps resulting added-item updates to the entity's saved state for both added episodes and added videos. _(requires restart: no; family: popup/dialog/menus)_
+- `web_media_allowlisted_package_names` — Array-valued entry in the web client's server-provided logging/tracing configuration (it sits alongside the command-handler command banlist, op-signal-type banlist and enabled tracing spans). It lists package names allowlisted for web media logging/telemetry signals; an empty array means nothing is allowlisted. The value is empty in this session and no shipped client bundle reads the key, so this is a server-side configuration flag with no observable client or UI behavior. _(requires restart: no; family: telemetry/logging)_
+- `wiz_experiment_ytd_endorsement_header_renderer` — Server-provided experiment boolean that opts the session into the Wiz (server-driven UI) variant of the ytd endorsement header renderer, i.e. whether the endorsement header is delivered/rendered by the server-driven rendering pipeline. It appears only in the page's ytcfg configuration in this build and no client bundle reads the key, so it is a server-side experiment/config flag whose effect is not observable in client code. _(requires restart: no; family: experiments/config infra)_
+
+**Reappeared:**
+- `ab_det_sb_lo`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-10 02:42:56 UTC
 
 ### Client version
