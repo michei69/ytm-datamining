@@ -2,6 +2,21 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-12 05:34:40 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `wiz_experiment_ytd_ghost_comments_renderer` — Turns on the ghost (skeleton/placeholder) comments renderer for the comments section. While the real comments are still loading on the initial load, the client renders a `yt-ghost-comments` placeholder instead of blank space: grey shimmer blocks for the comment count and sort controls in the comments header, a placeholder for the comment input box (with its underline), and a run of ghost comment cards, each with a circular avatar placeholder, text lines and like/dislike text placeholders. The number of ghost cards follows the numberOfComments input (default 3, capped at 20). The placeholder is skipped when comments are rendered inside an engagement panel and is only used for the initial load, not for continuation loads. The flag key itself is only observed in the client's ytcfg experiment-flag payload; the placeholder element is registered client-side and the on/off decision is resolved server-side. _(requires restart: no; family: comments)_
+
+**Removed:**
+- `ab_det_apb_b`
+- `popup_container_event_target_check_killswitch`
+- `web_enable_typography_bump`
+- `web_enable_typography_bump_v2`
+- `wiz_experiment_ytd_network_status_banner`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-11 05:37:14 UTC
 
 ### Client version

@@ -1519,7 +1519,8 @@
   "popup_container_event_target_check_killswitch": {
     "description": "Disables the extra event-target comparison that forces a new popup; when on, an existing popup for the same element is reused.",
     "requires_restart": false,
-    "family": "popup/dialog/menus"
+    "family": "popup/dialog/menus",
+    "removed": true
   },
   "ps_dom_if_check_disposed_in_connected_killswitch": {
     "description": "Lets a conditional DOM element still register its render effect when the parent signal proxy is already disposed.",
@@ -2048,12 +2049,14 @@
   "web_enable_typography_bump": {
     "description": "Applies the v1 enlarged typography scale to lockups and rich grids instead of the legacy text styles.",
     "requires_restart": false,
-    "family": "icons/typography/style"
+    "family": "icons/typography/style",
+    "removed": true
   },
   "web_enable_typography_bump_v2": {
     "description": "Applies the second-generation typography scale to feed-ad metadata headlines, layered on top of the v1 bump.",
     "requires_restart": false,
-    "family": "icons/typography/style"
+    "family": "icons/typography/style",
+    "removed": true
   },
   "web_enable_voting_animation": {
     "description": "Enables the animated voting experience — animated vote counts and the voting animation events fired after list updates.",
@@ -3699,7 +3702,8 @@
   "ab_det_apb_b": {
     "description": "Server-side experiment/config flag ab_det_apb_b present only in server-provided configuration; no client-side implementation was found in indexed sources so no observable client behavior can be confirmed.",
     "requires_restart": false,
-    "family": "misc"
+    "family": "misc",
+    "removed": true
   },
   "ab_fk_sk_cl": {
     "description": "Server-side experiment/config flag with no observable client behavior in the downloaded web client; it is present only in ytcfg EXPERIMENT_FLAGS/serialized flags (true) with no corresponding client-side gating logic found.",
@@ -3930,7 +3934,8 @@
   "wiz_experiment_ytd_network_status_banner": {
     "description": "Boolean wiz experiment flag delivered in ytcfg EXPERIMENT_FLAGS (enabled in this build). By its name it is the rollout control for the network status banner renderer served in the yt page response (the bar that reports loss of connectivity and the subsequent return online). The string appears only in the server-provided experiment flag map; no client code reads it and the client bundle contains no flag-gated network status banner path, so this is a server-side experiment/config flag whose effect (whether the backend includes the banner renderer in the response) has no separately observable client behavior.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "music_web_enable_info_panel_details_header": {
     "description": "Controls the layout of the info panel details dialog (the details/about popup shown in the side info panel, rendered by the ytmusic-info-panel-details-view-model element). When enabled, the dialog renders a dedicated header row containing the title as an h2 heading (hidden when no title content is supplied) plus a close icon button with a DISMISS label, followed by the body text and the row of call-to-action buttons; the enclosing dialog element is also given an aria-label taken from the title so screen readers announce it. When disabled, the older layout is used instead: a dialog/main content region with the title as a focusable (tabindex) text block labelled via aria-labelledby, with no separate header or close button.",
@@ -3951,5 +3956,10 @@
     "description": "Server-provided experiment boolean that opts the session into the Wiz (server-driven UI) variant of the ytd endorsement header renderer, i.e. whether the endorsement header is delivered/rendered by the server-driven rendering pipeline. It appears only in the page's ytcfg configuration in this build and no client bundle reads the key, so it is a server-side experiment/config flag whose effect is not observable in client code.",
     "requires_restart": false,
     "family": "experiments/config infra"
+  },
+  "wiz_experiment_ytd_ghost_comments_renderer": {
+    "description": "Turns on the ghost (skeleton/placeholder) comments renderer for the comments section. While the real comments are still loading on the initial load, the client renders a `yt-ghost-comments` placeholder instead of blank space: grey shimmer blocks for the comment count and sort controls in the comments header, a placeholder for the comment input box (with its underline), and a run of ghost comment cards, each with a circular avatar placeholder, text lines and like/dislike text placeholders. The number of ghost cards follows the numberOfComments input (default 3, capped at 20). The placeholder is skipped when comments are rendered inside an engagement panel and is only used for the initial load, not for continuation loads. The flag key itself is only observed in the client's ytcfg experiment-flag payload; the placeholder element is registered client-side and the on/off decision is resolved server-side.",
+    "requires_restart": false,
+    "family": "comments"
   }
 }
