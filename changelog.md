@@ -2,6 +2,14 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-13 04:08:56 UTC
+
+### EXPERIMENT_FLAGS
+**Reappeared:**
+- `ab_det_apb_b`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-12 05:34:40 UTC
 
 ### EXPERIMENT_FLAGS
