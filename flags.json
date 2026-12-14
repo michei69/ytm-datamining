@@ -3241,7 +3241,8 @@
   "player_controls_volume_controls_use_player_props": {
     "requires_restart": false,
     "family": "player/playback",
-    "description": "Player volume controls read their state directly from the player's props rather than a separate source."
+    "description": "Player volume controls read their state directly from the player's props rather than a separate source.",
+    "removed": true
   },
   "polymer_bad_build_labels": {
     "requires_restart": false,
@@ -3928,7 +3929,8 @@
   "wiz_experiment_renderers_flag_report_history_ytd_report_history_table_row_renderer": {
     "description": "Boolean wiz experiment/config flag carried in the client's ytcfg EXPERIMENT_FLAGS map (enabled in this build). It belongs to the server-side \"renderers flag\" rollout scheme for the Report history page: it allows the backend to emit the report-history table row renderer (one row of the report/submission history list, e.g. reported item, type, status and timestamp) as that renderer in the page response instead of legacy row markup. The flag string occurs only in the server-supplied experiment flag list; the shipped client bundle contains no reference to it and no report-history table row element, so there is no client-side branch keyed on this value and no independently observable UI change on the client. Its effect is entirely in what the server sends.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "wiz_experiment_ytd_network_status_banner": {
     "description": "Boolean wiz experiment flag delivered in ytcfg EXPERIMENT_FLAGS (enabled in this build). By its name it is the rollout control for the network status banner renderer served in the yt page response (the bar that reports loss of connectivity and the subsequent return online). The string appears only in the server-provided experiment flag map; no client code reads it and the client bundle contains no flag-gated network status banner path, so this is a server-side experiment/config flag whose effect (whether the backend includes the banner renderer in the response) has no separately observable client behavior.",
@@ -3954,7 +3956,8 @@
   "wiz_experiment_ytd_endorsement_header_renderer": {
     "description": "Server-provided experiment boolean that opts the session into the Wiz (server-driven UI) variant of the ytd endorsement header renderer, i.e. whether the endorsement header is delivered/rendered by the server-driven rendering pipeline. It appears only in the page's ytcfg configuration in this build and no client bundle reads the key, so it is a server-side experiment/config flag whose effect is not observable in client code.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "wiz_experiment_ytd_ghost_comments_renderer": {
     "description": "Turns on the ghost (skeleton/placeholder) comments renderer for the comments section. While the real comments are still loading on the initial load, the client renders a `yt-ghost-comments` placeholder instead of blank space: grey shimmer blocks for the comment count and sort controls in the comments header, a placeholder for the comment input box (with its underline), and a run of ghost comment cards, each with a circular avatar placeholder, text lines and like/dislike text placeholders. The number of ghost cards follows the numberOfComments input (default 3, capped at 20). The placeholder is skipped when comments are rendered inside an engagement panel and is only used for the initial load, not for continuation loads. The flag key itself is only observed in the client's ytcfg experiment-flag payload; the placeholder element is registered client-side and the on/off decision is resolved server-side.",

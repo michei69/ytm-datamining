@@ -2,6 +2,16 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-14 03:34:04 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `player_controls_volume_controls_use_player_props`
+- `wiz_experiment_renderers_flag_report_history_ytd_report_history_table_row_renderer`
+- `wiz_experiment_ytd_endorsement_header_renderer`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-13 04:08:56 UTC
 
 ### EXPERIMENT_FLAGS
