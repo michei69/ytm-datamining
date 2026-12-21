@@ -2,6 +2,35 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-21 20:56:41 UTC
+
+### Client version
+- INNERTUBE_CLIENT_VERSION: `1.20261208.11.00` → `1.20261213.16.00`
+- PLAYER_CLIENT_VERSION: `1.20261208.11.00` → `1.20261216.11.01`
+
+**Summary:** This update is mostly internal refactor churn plus a player build bump (player 20261208 → 20261216, RC00 → RC01) and a signatureTimestamp constant increase. The few real behavior changes are in the mini-app ads player resolution path (new flag-gated handling) and in YT Music's drag-and-drop of saved items (new drag preview chip and a clipped drag scrim overlay).
+
+**What changed:**
+- **Player signature timestamp constant bumped:** The numeric signatureTimestamp sent in the player's playback/ad-break request context was increased from 20795 to 20802 (used both in the content playback context and the ad-break request builder).
+- **New experiment gate for pausing playback from mini-app ads players:** The helper that resolves a player from a player element now has an extra flag-gated path: when the toggle enable_mini_app_web_ad_pause_on_dialog is on, the client is WEB, and the element carries the attribute data-mini-app-ads-player with a getPlayerPromise method, that promise is used directly (this is what lets dialogs pause ads playback). Previously only ytd-player/ytmusic-player tag names were recognized.
+- **Drag-and-drop of saved items now shows a drag preview chip:** Dragging a YT Music item (drag type "ytmusic-save-item") now produces a drag image built from the item's dragPreview title/subtitle via a ytmusic-drag-image element; previously the drag source provided no preview image.
+- **Drag-and-drop gains a scrim highlight around the dragged item:** The save-item drag source now accepts an optional scrim element (the #drag-scrim node in ytmusic-browse-response); while dragging, the scrim is shown with a clip-path cut-out around the dragged row and the container gets the data-ytmusic-under-drag-scrim attribute, so only the dragged item stays fully visible.
+- **Player build label bumped:** The build label the player bundle reports changes from youtube.player.web_20261208_11_RC00 to youtube.player.web_20261216_11_RC01, consistent with the version bump. The remainder of the diff is internal reorganisation with no observable behaviour change.
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `music_web_mss_cache_buster_param` — String-valued ytcfg configuration parameter (empty string by default) that provides a cache-buster value for the client's MSS (media streaming service) requests. In the inspected client bundle the parameter is only emitted in the page config payload and is never read by any client code path, so no observable client-side behavior can be attributed to it; it functions as a server-side experiment/config knob that may be appended to media-streaming request URLs by the server/config layer. _(requires restart: no; family: service-worker/caching)_
+- `wiz_experiment_ytd_channel_metadata_renderer` — Boolean ytcfg experiment flag from the wiz_experiment_ytd_* renderer experiment family that enables the experimental channel metadata renderer for the server-defined "ytd" renderer experiment set (the ytd-channel-metadata-renderer component). The flag appears only in the page config payload; no client-side read of it exists in the shipped client code, so it is a server-side experiment/config flag with no observable client behavior in the inspected evidence. _(requires restart: no; family: experiments/config infra)_
+- `wiz_experiment_ytd_ghost_feature` — Boolean ytcfg experiment flag that gates registration of the "ytd-ghost-grid-renderer" custom element, which draws skeleton/placeholder "ghost" cards in grid layouts (configurable minimum item width, `--ytd-ghost-grid-items-per-row` and `--ytd-ghost-grid-min-width` CSS custom properties) while real items load. The placeholder grid clones the grid's item count and renders skeleton blocks for the thumbnail, channel avatar, video title and video meta text, with a shimmer animation in the explore-hub variant, and is used across shorts, watch-next and explore-hub grid contexts. When the flag is false the ghost grid renderer element is not registered. _(requires restart: no; family: cards/shelves/lockups)_
+
+**Reappeared:**
+- `web_dedup_ads_lifecycle_scheduled_events`
+- `wiz_experiment_renderers_flag_report_history_ytd_report_history_table_row_renderer`
+- `wiz_experiment_ytd_endorsement_header_renderer`
+- `wiz_experiment_ytd_network_status_banner`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-14 03:34:04 UTC
 
 ### EXPERIMENT_FLAGS

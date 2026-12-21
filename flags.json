@@ -3734,8 +3734,7 @@
   "web_dedup_ads_lifecycle_scheduled_events": {
     "description": "Server-side experiment/config flag with no observable client behavior in the available sources; it appears only as a boolean in server-provided configuration with no client-side implementation. By name it suggests deduplication of scheduled ads-lifecycle events.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "ab_det_el_h_v2": {
     "description": "Server-side experiment/config flag delivered through ytcfg EXPERIMENT_FLAGS (also mirrored in serializedExperimentFlags as ab_det_el_h_v2=true). No client-side implementation referencing this key exists in the indexed client source, so it produces no observable UI or playback behavior on its own; it is purely an experiment assignment/config value reported to the backend with client requests.",
@@ -3929,14 +3928,12 @@
   "wiz_experiment_renderers_flag_report_history_ytd_report_history_table_row_renderer": {
     "description": "Boolean wiz experiment/config flag carried in the client's ytcfg EXPERIMENT_FLAGS map (enabled in this build). It belongs to the server-side \"renderers flag\" rollout scheme for the Report history page: it allows the backend to emit the report-history table row renderer (one row of the report/submission history list, e.g. reported item, type, status and timestamp) as that renderer in the page response instead of legacy row markup. The flag string occurs only in the server-supplied experiment flag list; the shipped client bundle contains no reference to it and no report-history table row element, so there is no client-side branch keyed on this value and no independently observable UI change on the client. Its effect is entirely in what the server sends.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "wiz_experiment_ytd_network_status_banner": {
     "description": "Boolean wiz experiment flag delivered in ytcfg EXPERIMENT_FLAGS (enabled in this build). By its name it is the rollout control for the network status banner renderer served in the yt page response (the bar that reports loss of connectivity and the subsequent return online). The string appears only in the server-provided experiment flag map; no client code reads it and the client bundle contains no flag-gated network status banner path, so this is a server-side experiment/config flag whose effect (whether the backend includes the banner renderer in the response) has no separately observable client behavior.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "music_web_enable_info_panel_details_header": {
     "description": "Controls the layout of the info panel details dialog (the details/about popup shown in the side info panel, rendered by the ytmusic-info-panel-details-view-model element). When enabled, the dialog renders a dedicated header row containing the title as an h2 heading (hidden when no title content is supplied) plus a close icon button with a DISMISS label, followed by the body text and the row of call-to-action buttons; the enclosing dialog element is also given an aria-label taken from the title so screen readers announce it. When disabled, the older layout is used instead: a dialog/main content region with the title as a focusable (tabindex) text block labelled via aria-labelledby, with no separate header or close button.",
@@ -3956,12 +3953,26 @@
   "wiz_experiment_ytd_endorsement_header_renderer": {
     "description": "Server-provided experiment boolean that opts the session into the Wiz (server-driven UI) variant of the ytd endorsement header renderer, i.e. whether the endorsement header is delivered/rendered by the server-driven rendering pipeline. It appears only in the page's ytcfg configuration in this build and no client bundle reads the key, so it is a server-side experiment/config flag whose effect is not observable in client code.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "wiz_experiment_ytd_ghost_comments_renderer": {
     "description": "Turns on the ghost (skeleton/placeholder) comments renderer for the comments section. While the real comments are still loading on the initial load, the client renders a `yt-ghost-comments` placeholder instead of blank space: grey shimmer blocks for the comment count and sort controls in the comments header, a placeholder for the comment input box (with its underline), and a run of ghost comment cards, each with a circular avatar placeholder, text lines and like/dislike text placeholders. The number of ghost cards follows the numberOfComments input (default 3, capped at 20). The placeholder is skipped when comments are rendered inside an engagement panel and is only used for the initial load, not for continuation loads. The flag key itself is only observed in the client's ytcfg experiment-flag payload; the placeholder element is registered client-side and the on/off decision is resolved server-side.",
     "requires_restart": false,
     "family": "comments"
+  },
+  "music_web_mss_cache_buster_param": {
+    "description": "String-valued ytcfg configuration parameter (empty string by default) that provides a cache-buster value for the client's MSS (media streaming service) requests. In the inspected client bundle the parameter is only emitted in the page config payload and is never read by any client code path, so no observable client-side behavior can be attributed to it; it functions as a server-side experiment/config knob that may be appended to media-streaming request URLs by the server/config layer.",
+    "requires_restart": false,
+    "family": "service-worker/caching"
+  },
+  "wiz_experiment_ytd_channel_metadata_renderer": {
+    "description": "Boolean ytcfg experiment flag from the wiz_experiment_ytd_* renderer experiment family that enables the experimental channel metadata renderer for the server-defined \"ytd\" renderer experiment set (the ytd-channel-metadata-renderer component). The flag appears only in the page config payload; no client-side read of it exists in the shipped client code, so it is a server-side experiment/config flag with no observable client behavior in the inspected evidence.",
+    "requires_restart": false,
+    "family": "experiments/config infra"
+  },
+  "wiz_experiment_ytd_ghost_feature": {
+    "description": "Boolean ytcfg experiment flag that gates registration of the \"ytd-ghost-grid-renderer\" custom element, which draws skeleton/placeholder \"ghost\" cards in grid layouts (configurable minimum item width, `--ytd-ghost-grid-items-per-row` and `--ytd-ghost-grid-min-width` CSS custom properties) while real items load. The placeholder grid clones the grid's item count and renders skeleton blocks for the thumbnail, channel avatar, video title and video meta text, with a shimmer animation in the explore-hub variant, and is used across shorts, watch-next and explore-hub grid contexts. When the flag is false the ghost grid renderer element is not registered.",
+    "requires_restart": false,
+    "family": "cards/shelves/lockups"
   }
 }
