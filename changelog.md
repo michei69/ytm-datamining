@@ -2,6 +2,19 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-22 06:09:05 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `web_enable_cow_rich_item_renderer` — Server-delivered experiment gate supplied to the client in the ytcfg EXPERIMENT_FLAGS map that would select the newer "COW" reactive-component rendering path for rich item renderers (the renderer components that wrap individual rich-grid/feed entries such as song, album, playlist and video cards). In the inspected client bundle the flag appears only in that config payload (currently set to true) and is never read by any client code, so no user-visible behavior can be attributed to it from this build; it is effectively a server-side experiment/config switch whose effect, if any, is determined by the configuration the server sends. _(requires restart: no; family: experiments/config infra)_
+
+**Removed:**
+- `ab_det_sb_lo`
+- `ab_fk_sk_cl`
+- `web_omit_opener_on_new_window_navigation`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-21 20:56:41 UTC
 
 ### Client version
