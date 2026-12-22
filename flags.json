@@ -113,7 +113,8 @@
   "csi_use_time_origin": {
     "requires_restart": false,
     "family": "telemetry/logging",
-    "description": "Logging/network plumbing only, no UI effect. Uses the performance time origin as the base for CSI timings instead of the navigation start time."
+    "description": "Logging/network plumbing only, no UI effect. Uses the performance time origin as the base for CSI timings instead of the navigation start time.",
+    "removed": true
   },
   "debug_forward_web_query_parameters": {
     "requires_restart": false,
@@ -1212,7 +1213,8 @@
   "music_web_enable_new_autoplaylist_images": {
     "requires_restart": false,
     "family": "queue/playlist/radio",
-    "description": "Uses the updated artwork for the autoplaylist rows on the Downloads page."
+    "description": "Uses the updated artwork for the autoplaylist rows on the Downloads page.",
+    "removed": true
   },
   "music_web_enable_npi_optimization": {
     "description": "Uses optimized CSS animation for the now-playing equalizer indicator bars.",
@@ -2356,7 +2358,8 @@
   "web_process_response_store_responses": {
     "description": "When on, responses served from the response cache are run through response processing again instead of being returned raw.",
     "requires_restart": false,
-    "family": "misc"
+    "family": "misc",
+    "removed": true
   },
   "web_propagate_is_pressed_killswitch": {
     "requires_restart": false,
@@ -2501,7 +2504,8 @@
   "web_watch_cinematics_disabled_by_default": {
     "description": "Disables watch-page cinematics (the animated background) by default.",
     "requires_restart": false,
-    "family": "misc"
+    "family": "misc",
+    "removed": true
   },
   "web_watch_cinematics_preferred_reduced_motion_default_disabled": {
     "description": "Disables watch-page cinematics by default for users who prefer reduced motion.",
@@ -2904,7 +2908,8 @@
   "enable_music_css_mss": {
     "requires_restart": false,
     "family": "misc",
-    "description": "Server-side experiment/config flag with no observable client behavior in this build: it appears only in the ytcfg EXPERIMENT_FLAGS payload that the page ships to the client, and no indexed client code reads it, so enabling it does not change any UI, styling, or playback behavior that can be observed in the web client itself."
+    "description": "Server-side experiment/config flag with no observable client behavior in this build: it appears only in the ytcfg EXPERIMENT_FLAGS payload that the page ships to the client, and no indexed client code reads it, so enabling it does not change any UI, styling, or playback behavior that can be observed in the web client itself.",
+    "removed": true
   },
   "enable_music_mweb_profile_menu_app_install_entry": {
     "requires_restart": false,
@@ -3419,7 +3424,8 @@
   "yt_iron_overlay_click_tap_killswitch": {
     "requires_restart": false,
     "family": "buttons/controls",
-    "description": "Killswitch: when on, disables iron-overlay click/tap handling, reverting to the previous overlay behavior."
+    "description": "Killswitch: when on, disables iron-overlay click/tap handling, reverting to the previous overlay behavior.",
+    "removed": true
   },
   "H5_async_logging_delay_ms": {
     "requires_restart": false,
@@ -3763,7 +3769,8 @@
   "wiz_experiment_ytd_comments_entry_point_header_renderer": {
     "description": "Server-side experiment/config toggle delivered only through the client's experiment config (ytcfg). Its name ties it to the comments entry point header renderer (the comments prompt/teaser header shown above the comments section), but the indexed client bundle contains no reference to this flag, so no observable client-side behavior can be attributed to it from this evidence: the flag value is simply published to the client and any effect is decided server-side (e.g. which response renderer/configuration the backend sends).",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "wiz_next_tracking_key_prioritize_client_ve_spec": {
     "description": "Controls which value the client uses as the logged tracking key when it attaches visualization/impression logging to a rendered element that carries more than one candidate spec. When enabled, the element's clientVeSpec-derived key (built from the response's clientVeSpec fields uiType and elementIndex) is preferred; if no clientVeSpec is present the client falls back to the generic visualization/logging spec, and then to the element's own client-ve-type attribute. When disabled the precedence is reversed, so the generic spec wins over clientVeSpec. Because the key is cached on the element and the cached key is invalidated when it changes, the setting also decides whether an element's visualization/logging registration (visual element) is rebuilt with the new spec on re-render. read per element render/logging pass.",
@@ -3783,7 +3790,8 @@
   "wiz_experiment_ytd_page_introduction_renderer": {
     "description": "Server-side experiment/config flag delivered via ytcfg. It is only present in the client configuration payload and has no observable client-side implementation in the indexed sources, so it does not directly control any UI or rendering behavior in the web client code; its effect (if any) is applied server-side.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "embeds_web_enable_fullscreen_conversion_ve_logging": {
     "description": "Controls whether the embedded web player tags its conversion/tracking parameters with a fullscreen-specific source visual-element ID. When enabled and the embed player is in fullscreen, it prepends a fixed source VE id (139117) to the comma-joined `source_ve_path` request parameter that is attached to embed video/thumbnail/link URLs alongside `embeds_widget_referrer`, `embeds_referring_euri`, and `embeds_referring_origin`. When disabled, that fullscreen id is not inserted (falling back to other experiment-arm or default source paths), so the behavior is limited to embed conversion analytics logging rather than any user-visible UI change.",
@@ -3813,7 +3821,8 @@
   "wiz_experiment_ytd_redeem_code_feature": {
     "description": "Server-provided experiment/config flag from the YouTube-desktop (ytd) 'wiz_experiment_ytd_*' experiment group, configured alongside other ytd renderer experiments (comments entry-point header renderer, page introduction renderer) and a redeem-code feature toggle. It appears only in the page's server-supplied experiment flag configuration; no shipped Music web bundle reads it, so it has no observable client-side behavior in this client and should be treated as a server-side experiment/config flag for a code-redemption feature with no client implementation in the evidence.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "web_renderer_stamper_skip_element_pool_for_cow": {
     "description": "Controls whether the Polymer renderer stamper skips the shared element pool for components that are CoW (client-side Wiz) web-component wrappers. When enabled, such custom elements are not returned to the reusable element pool when they are removed from a stamped list/container, so they are recreated fresh instead of being recycled and re-stamped; when disabled, they are pooled and reused like other custom elements. This affects DOM stamping/component reuse behavior (and thus recycled-element reuse counters) rather than any user-facing label or layout.",
@@ -3823,7 +3832,8 @@
   "wiz_experiment_ytd_report_history_section_renderer": {
     "description": "Server-side experiment/config flag that gates the experimental ytd_report_history_section_renderer (a report-history section renderer) in the Wiz rendering framework. In this build it only appears as a boolean entry in the client's experiment-flags config delivered via ytcfg; there is no client-side code path, custom element, or renderer in the YouTube Music web client that reads it, so it is a server-side experiment/config flag with no observable client behavior.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "ab_mis_log_err": {
     "description": "A/B experiment measurement flag carried in the client's experiment-flag map (delivered both as a boolean in the experiment flags object and in the serialized experiment flags string). It belongs to the same 'ab_'-prefixed group of experiment-detection/measurement switches and, based on the trimmed flag name, governs whether errors encountered while logging/reporting A/B experiment assignments are surfaced. No client-side implementation consuming this key appears in the analyzed sources, so it exists only as server-assigned experiment/config configuration with no observable UI or playback behavior in the client.",
@@ -3844,12 +3854,14 @@
   "wiz_experiment_ytd_list_item_view_model": {
     "description": "Server-side experiment/config flag exposed only through the ytcfg EXPERIMENT_FLAGS map in the page bootstrap config (observed value true); it sits alongside other wiz_experiment_ytd_* entries that gate desktop (ytd) renderer experiments. No client code in this build reads this flag, so there is no observable client behavior to describe: it does not gate the yt-list-item-view-model component or any list item rendering path that could be confirmed from the shipped JavaScript. Its effect, if any, is applied by the server when deciding which renderer/view-model payloads to return.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "wiz_experiment_ytd_preview_comment_feature": {
     "description": "Server-side experiment/config flag delivered in the client's page config (ytcfg experiment flags) with a value of true in the observed runtime config. In this build no client code path reads this key: the only occurrence anywhere in the indexed client bundle is the entry in the serialized experiment-flag object, and searches for any flag-derived identifiers (preview_comment / previewComment / PREVIEW_COMMENT / CommentPreview, ytd_preview_comment_*) find nothing else. Comparable wiz_experiment_ytd_* keys are gated explicitly when used (for example the ghost/skeleton grid variant of the shared ytd renderers is registered only when its own ytd experiment key is enabled), so the absence of any lookup for this key means it has no observable effect on the current YouTube Music web client; whatever comment-preview gating it denotes must be handled server-side or in a build not shipped here.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "ab_net_tp_e": {
     "description": "Server-side experiment/config flag delivered through ytcfg's EXPERIMENT_FLAGS and serializedExperimentFlags. No client-side implementation or observable UI behavior for this flag is present in the indexed client source, so its behavior cannot be determined from the client code.",
@@ -3876,7 +3888,8 @@
   "wiz_experiment_ytd_playlist_thumbnail_feature": {
     "description": "Server-side WIZ experiment/config flag only. It is present in the page's ytcfg experiment-flags block (true in this build), but nothing in the YouTube Music client bundles gates on it, so no client-visible change such as different playlist thumbnail artwork or lockup treatment can be observed from this build; the playlist-thumbnail behavior it nominally covers is decided on the server for the experiment's treatment group.",
     "requires_restart": false,
-    "family": "experiments/config infra"
+    "family": "experiments/config infra",
+    "removed": true
   },
   "music_web_enable_action_toast_timeout": {
     "description": "Controls whether action toasts (notification toasts that carry an action button, such as confirmation/undo snackbars) auto-dismiss on a timer. When enabled, an opened toast uses a 5-second display duration, and if the toast data includes an action button it also shows a close/dismiss button (aria-label \"DISMISS\") and closes itself when the action button is clicked; the toast is closed with the normal timed close path. When disabled, a toast with an action button gets a zero duration, so it does not time out on its own and stays until the user acts on it or dismisses it, and closing is requested in the no-timeout mode. The check is read from ytcfg at the moment a toast is opened or closed, so no page reload is required.",
@@ -3896,7 +3909,8 @@
   "web_sheet_view_model_keyboard_navigation": {
     "description": "Changes keyboard handling of sheet list view models (the yt-list-view-model host used inside popup/sheet surfaces). When on, Tab is no longer intercepted to move focus to the next/previous item inside the list, so normal browser focus order can take focus out of the sheet, and Escape no longer blurs the currently focused list item so the surrounding sheet/dialog can handle the key. Arrow Up/Down still move focus between items in both states. Net effect: keyboard users can tab out of a sheet's item list instead of being trapped in it.",
     "requires_restart": false,
-    "family": "a11y"
+    "family": "a11y",
+    "removed": true
   },
   "web_use_panel_form_data_provider": {
     "description": "Chooses how the form-data payload attached to engagement-panel requests (the panel request's panelId/formData fields) is sourced. When enabled, the client resolves the registered panel form-data providers and asks each one to derive form data from the panel's engagement-panel extras, using the first non-empty result as the request's formData. When disabled, it falls back to the legacy behavior of reading a formId from the panel extras' form-panel extras and using the pre-built form-data container for that id, and only when no formData was already set. In other words, this rolls out a provider-registry mechanism for building panel request form data in place of the older fixed formId lookup.",

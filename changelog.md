@@ -2,6 +2,27 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-22 18:59:07 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `csi_use_time_origin`
+- `enable_music_css_mss`
+- `music_web_enable_new_autoplaylist_images`
+- `web_process_response_store_responses`
+- `web_sheet_view_model_keyboard_navigation`
+- `web_watch_cinematics_disabled_by_default`
+- `wiz_experiment_ytd_comments_entry_point_header_renderer`
+- `wiz_experiment_ytd_list_item_view_model`
+- `wiz_experiment_ytd_page_introduction_renderer`
+- `wiz_experiment_ytd_playlist_thumbnail_feature`
+- `wiz_experiment_ytd_preview_comment_feature`
+- `wiz_experiment_ytd_redeem_code_feature`
+- `wiz_experiment_ytd_report_history_section_renderer`
+- `yt_iron_overlay_click_tap_killswitch`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-22 06:09:05 UTC
 
 ### EXPERIMENT_FLAGS
