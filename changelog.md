@@ -2,6 +2,23 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-24 05:35:40 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `body_size_via_text_encoder` — Controls how the client measures the byte size of an outgoing request payload when deciding whether to gzip-compress it. When enabled (and the platform supports TextEncoder), the payload's byte length used for the compression size-threshold check is computed by encoding the body text with TextEncoder; when disabled (or unsupported), the size falls back to a Blob-based measurement of the same text. The measured size is compared against the min/max body size thresholds that gate automatic gzip compression of the request body (setting a 'Content-Encoding: gzip' header when compression applies); the flag only changes the size-measurement mechanism and the resulting threshold comparison, not the request content itself. _(requires restart: no; family: misc)_
+
+**Removed:**
+- `music_web_enable_action_bar_view_model_in_player_overlay`
+- `music_web_enable_like_count_in_player_overlay`
+- `web_linear_layout_with_container_layout`
+
+**Reappeared:**
+- `ab_det_sb_lo`
+- `ab_fk_sk_cl`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-22 18:59:07 UTC
 
 ### EXPERIMENT_FLAGS
