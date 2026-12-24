@@ -4002,5 +4002,10 @@
     "description": "Controls how the client measures the byte size of an outgoing request payload when deciding whether to gzip-compress it. When enabled (and the platform supports TextEncoder), the payload's byte length used for the compression size-threshold check is computed by encoding the body text with TextEncoder; when disabled (or unsupported), the size falls back to a Blob-based measurement of the same text. The measured size is compared against the min/max body size thresholds that gate automatic gzip compression of the request body (setting a 'Content-Encoding: gzip' header when compression applies); the flag only changes the size-measurement mechanism and the resulting threshold comparison, not the request content itself.",
     "requires_restart": false,
     "family": "misc"
+  },
+  "bg_ric": {
+    "description": "Enables an identity-change refresh check in the background BotGuard challenge/attestation flow. When enabled and the client exposes a user-identifier provider, each time an attestation challenge response is requested the client compares the current user identifier with the identifier recorded for the cached challenge; if they differ (for example after switching signed-in accounts) it forces a BotGuard challenge refresh and waits for the newly minted challenge before handing the response back to the caller. When disabled, the cached challenge is returned without regard to identity changes. This is an internal anti-bot/attestation mechanism with no visible UI; it only affects when background challenge tokens are regenerated.",
+    "requires_restart": false,
+    "family": "misc"
   }
 }

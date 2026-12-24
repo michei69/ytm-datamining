@@ -2,6 +2,14 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-24 18:31:19 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `bg_ric` — Enables an identity-change refresh check in the background BotGuard challenge/attestation flow. When enabled and the client exposes a user-identifier provider, each time an attestation challenge response is requested the client compares the current user identifier with the identifier recorded for the cached challenge; if they differ (for example after switching signed-in accounts) it forces a BotGuard challenge refresh and waits for the newly minted challenge before handing the response back to the caller. When disabled, the cached challenge is returned without regard to identity changes. This is an internal anti-bot/attestation mechanism with no visible UI; it only affects when background challenge tokens are regenerated. _(requires restart: no; family: misc)_
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-24 05:35:40 UTC
 
 ### EXPERIMENT_FLAGS
