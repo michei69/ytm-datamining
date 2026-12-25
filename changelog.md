@@ -2,6 +2,18 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-25 18:32:51 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `ab_fk_sk_cl`
+
+**Reappeared:**
+- `music_web_enable_action_bar_view_model_in_player_overlay`
+- `music_web_enable_like_count_in_player_overlay`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-25 05:23:01 UTC
 
 ### EXPERIMENT_FLAGS
