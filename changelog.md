@@ -2,6 +2,16 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-25 05:23:01 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `ab_det_apb_b`
+- `music_web_is_canary`
+- `music_web_is_canary_control`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-24 18:31:19 UTC
 
 ### EXPERIMENT_FLAGS
