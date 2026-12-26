@@ -2,6 +2,20 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-26 05:19:26 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `music_web_enable_tablet_browse_a11y_focus_fix` — Extends the browse-page focus handoff to large touch devices. On desktop, YouTube Music only moved keyboard focus into a newly loaded browse page's main content when the user was actively using a keyboard; when this flag is enabled, tablets (iPad, non-phone Android, Silk) and touch-capable Macs also move focus to the page's main content region (scrolling is not changed) once the new browse response has content. The focus move is still skipped for pages without content and for the SPunlimited browse page, and it happens on navigation to any other browseId, so screen-reader/keyboard users on tablets land on the new page content instead of being left on the previous element. Has no effect on phones (which already moved focus) or on non-touch desktops. _(requires restart: no; family: a11y)_
+
+**Reappeared:**
+- `ab_det_apb_b`
+- `ab_fk_sk_cl`
+- `music_web_is_canary`
+- `music_web_is_canary_control`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-25 18:32:51 UTC
 
 ### EXPERIMENT_FLAGS
