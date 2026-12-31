@@ -2,6 +2,17 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2026-12-31 19:41:16 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `music_web_is_canary_control`
+
+**Reappeared:**
+- `wiz_next_ld_fix_client_ve_spec`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-31 05:45:03 UTC
 
 ### EXPERIMENT_FLAGS
