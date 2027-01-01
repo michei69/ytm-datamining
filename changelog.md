@@ -2,6 +2,17 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2027-01-01 06:05:12 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `web_attributed_string_unmonitor_visibility_on_unmount` — Boolean ytcfg flag (runtime value true). When enabled, yt-attributed-string elements (rich text runs, including tappable/highlighted runs in descriptions and credits) release their visibility-logging registrations on unmount: the runs registered with the visibility monitor are unobserved by key (their tracked visibility keys/params cleared) and the visibility-tracking effect's subscription is torn down. When disabled, no teardown is returned, so visibility registrations for the removed runs stay attached, leaving stale visibility-observer subscriptions / visibility-based logs for unmounted content. Applied per component instance, so no full restart is needed beyond the loaded flag value. _(requires restart: no; family: telemetry/logging)_
+
+**Removed:**
+- `ab_det_apb_b`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2026-12-31 19:41:16 UTC
 
 ### EXPERIMENT_FLAGS

@@ -3712,7 +3712,8 @@
   "ab_det_apb_b": {
     "description": "Server-side experiment/config flag ab_det_apb_b present only in server-provided configuration; no client-side implementation was found in indexed sources so no observable client behavior can be confirmed.",
     "requires_restart": false,
-    "family": "misc"
+    "family": "misc",
+    "removed": true
   },
   "ab_fk_sk_cl": {
     "description": "Server-side experiment/config flag with no observable client behavior in the downloaded web client; it is present only in ytcfg EXPERIMENT_FLAGS/serialized flags (true) with no corresponding client-side gating logic found.",
@@ -4013,5 +4014,10 @@
     "description": "Extends the browse-page focus handoff to large touch devices. On desktop, YouTube Music only moved keyboard focus into a newly loaded browse page's main content when the user was actively using a keyboard; when this flag is enabled, tablets (iPad, non-phone Android, Silk) and touch-capable Macs also move focus to the page's main content region (scrolling is not changed) once the new browse response has content. The focus move is still skipped for pages without content and for the SPunlimited browse page, and it happens on navigation to any other browseId, so screen-reader/keyboard users on tablets land on the new page content instead of being left on the previous element. Has no effect on phones (which already moved focus) or on non-touch desktops.",
     "requires_restart": false,
     "family": "a11y"
+  },
+  "web_attributed_string_unmonitor_visibility_on_unmount": {
+    "description": "Boolean ytcfg flag (runtime value true). When enabled, yt-attributed-string elements (rich text runs, including tappable/highlighted runs in descriptions and credits) release their visibility-logging registrations on unmount: the runs registered with the visibility monitor are unobserved by key (their tracked visibility keys/params cleared) and the visibility-tracking effect's subscription is torn down. When disabled, no teardown is returned, so visibility registrations for the removed runs stay attached, leaving stale visibility-observer subscriptions / visibility-based logs for unmounted content. Applied per component instance, so no full restart is needed beyond the loaded flag value.",
+    "requires_restart": false,
+    "family": "telemetry/logging"
   }
 }
