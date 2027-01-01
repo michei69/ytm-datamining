@@ -2,6 +2,18 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2027-01-01 19:38:29 UTC
+
+### EXPERIMENT_FLAGS
+**Added:**
+- `web_nwl_copy_options_before_send` — Controls whether the networkless request dispatch path clones the request options object before sending. When enabled, the options object passed to the sender is copied along with its nested plain-object `headers`, `postParams`, and `urlParams` maps, so the send-time additions (e.g. the request-time field injected into `postParams`, or `X-Goog-Request-Time` added to `headers`) are applied to the copy and the caller's original options object is left unmodified. When disabled, the options object is used as-is, except for a plain shallow copy made only if the legacy `web_fp_via_jspb` config is enabled. This is an internal request-plumbing safeguard; it produces no user-visible UI. _(requires restart: no; family: service-worker/caching)_
+
+**Reappeared:**
+- `ab_det_apb_b`
+- `music_web_is_canary_control`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2027-01-01 06:05:12 UTC
 
 ### EXPERIMENT_FLAGS

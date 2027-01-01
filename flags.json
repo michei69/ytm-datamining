@@ -3686,8 +3686,7 @@
   "music_web_is_canary_control": {
     "description": "Server-side experiment/config flag with no observable client behavior: it is not read anywhere in the indexed YouTube Music client scripts or the raw page config. Nothing in the client code consumes this value (the client derives its canary state separately, from the CLIENT_CANARY_STATE page config value and the client-version suffix, not from this flag), so no UI, playback, or request behavior can be attributed to it in this build.",
     "requires_restart": false,
-    "family": "experiments/config infra",
-    "removed": true
+    "family": "experiments/config infra"
   },
   "web_enable_tracing": {
     "description": "Server-side experiment/config flag with no observable client behavior in the indexed client code; it appears only as enabled server configuration with no gated client implementation found.",
@@ -3712,8 +3711,7 @@
   "ab_det_apb_b": {
     "description": "Server-side experiment/config flag ab_det_apb_b present only in server-provided configuration; no client-side implementation was found in indexed sources so no observable client behavior can be confirmed.",
     "requires_restart": false,
-    "family": "misc",
-    "removed": true
+    "family": "misc"
   },
   "ab_fk_sk_cl": {
     "description": "Server-side experiment/config flag with no observable client behavior in the downloaded web client; it is present only in ytcfg EXPERIMENT_FLAGS/serialized flags (true) with no corresponding client-side gating logic found.",
@@ -4019,5 +4017,10 @@
     "description": "Boolean ytcfg flag (runtime value true). When enabled, yt-attributed-string elements (rich text runs, including tappable/highlighted runs in descriptions and credits) release their visibility-logging registrations on unmount: the runs registered with the visibility monitor are unobserved by key (their tracked visibility keys/params cleared) and the visibility-tracking effect's subscription is torn down. When disabled, no teardown is returned, so visibility registrations for the removed runs stay attached, leaving stale visibility-observer subscriptions / visibility-based logs for unmounted content. Applied per component instance, so no full restart is needed beyond the loaded flag value.",
     "requires_restart": false,
     "family": "telemetry/logging"
+  },
+  "web_nwl_copy_options_before_send": {
+    "description": "Controls whether the networkless request dispatch path clones the request options object before sending. When enabled, the options object passed to the sender is copied along with its nested plain-object `headers`, `postParams`, and `urlParams` maps, so the send-time additions (e.g. the request-time field injected into `postParams`, or `X-Goog-Request-Time` added to `headers`) are applied to the copy and the caller's original options object is left unmodified. When disabled, the options object is used as-is, except for a plain shallow copy made only if the legacy `web_fp_via_jspb` config is enabled. This is an internal request-plumbing safeguard; it produces no user-visible UI.",
+    "requires_restart": false,
+    "family": "service-worker/caching"
   }
 }
