@@ -2,6 +2,18 @@
 
 Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
 
+## 2027-01-02 05:35:25 UTC
+
+### EXPERIMENT_FLAGS
+**Removed:**
+- `wiz_next_ld_fix_client_ve_spec`
+
+**Reappeared:**
+- `music_web_enable_action_bar_view_model_in_player_overlay`
+- `music_web_enable_like_count_in_player_overlay`
+
+Notable YouTube Music client-version and EXPERIMENT_FLAGS changes detected by this repository.
+
 ## 2027-01-01 19:38:29 UTC
 
 ### EXPERIMENT_FLAGS
